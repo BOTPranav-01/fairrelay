@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FairRelay Pareto Arbiter — Public Fair-Allocation Oracle</title>
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./assistant.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" style="background:linear-gradient(135deg,#1D4E89,#0F2942);">PA</span>
+        <span>
+          <span class="brand-title">FairRelay Pareto Arbiter</span>
+          <span class="brand-sub">Origin B · Independent Fair-Allocation &amp; Audit Oracle</span>
+        </span>
+      </a>
+      <div class="topbar-badges">
+        <span class="pill cobalt">callerOrigins: ["*"] Public Read Bridge</span>
+        <span class="pill emerald">Zero-Key Verifier</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h1 style="margin:0;font-size:23px;">Public Math Oracle for Fair Multi-Agent Allocation</h1>
+          <p>Paste any supply/demand JSON to benchmark <strong>Greedy vs. Utilitarian vs. Leximin vs. Nash Welfare</strong> deterministically in your browser. Zero data leaves this tab.</p>
+        </div>
+        <button id="btn-run-arbiter" class="btn btn-cobalt" type="button">Run Independent Audit</button>
+      </div>
+      <div class="two-col">
+        <div>
+          <label for="scenario-input" style="font-size:12px;font-weight:700;display:block;margin-bottom:6px;">Scenario JSON (supplies &amp; demands)</label>
+          <textarea id="scenario-input" rows="13" class="code-box" style="width:100%;max-height:none;"></textarea>
+        </div>
+        <div>
+          <div id="arbiter-status" class="status-banner ok">Ready — click "Run Independent Audit" or call <code>evaluate_fair_split</code> from any Open Agentic Website.</div>
+          <pre id="arbiter-output" class="code-box" style="max-height:300px;"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant-shell">
+      <div class="panel-head">
+        <div>
+          <h2>Ask Pareto Arbiter Assistant</h2>
+          <p id="assistant-status">Loading Open Agentic Web browser runtime…</p>
+        </div>
+        <span class="pill cobalt">2-Agent Neuro SAN · Callable by Peers</span>
+      </div>
+      <div id="agent-app" class="agent-app"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./site.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "harbor_coop",
+  "front_man": "coop_steward",
+  "available": false,
+  "reason": "Static bundle; public catalog reads exposed through the CORS Action Bridge."
+}

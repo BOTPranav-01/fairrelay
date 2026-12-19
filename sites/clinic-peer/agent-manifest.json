@@ -1,0 +1,55 @@
+{
+  "brand": "Mercy Community Clinic",
+  "networks": [
+    {
+      "name": "mercy_clinic",
+      "front_man": "clinic_steward",
+      "hocon": "./mercy_clinic.network.json",
+      "description": "Autonomous health clinic peer exposing public allocatable medical stock while locking outpatient reserves locally.",
+      "tags": ["health-supply", "cold-chain", "privacy-preserving"],
+      "sample_queries": [
+        "What public allocatable insulin and hydration lots are available?",
+        "Hold 8 packs of cold-chain insulin for coordinator Alex Kim."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Autonomous supplier peer; shares public stock reads via its action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "mercy_clinic",
+    "front_man": "clinic_steward",
+    "available": false,
+    "reason": "Static bundle; public reads exposed through the CORS Action Bridge."
+  },
+  "theme": { "primary": "#0B6E4F" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "mercy_clinic", "front_man": "clinic_steward", "aliases": ["mercy_clinic"], "url": "mercy_clinic" }],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_clinic_status", "hold_clinic_lot"]
+  }
+}

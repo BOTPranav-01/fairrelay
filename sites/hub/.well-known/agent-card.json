@@ -1,0 +1,12 @@
+{
+  "name": "FairRelay Coordinator Hub",
+  "description": "Privacy-preserving mutual-aid fair-allocation hub (Nash Welfare, Pareto frontier, ECDSA P-256 receipts).",
+  "protocol": "open-agentic-web-mvp-0.3",
+  "manifest": "./agent-manifest.json",
+  "capabilities": {
+    "streaming": true,
+    "byok": true,
+    "corsBridge": true
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Harbor Aid Co-op",
+  "description": "Autonomous cold-chain supply depot peer with expiry tracking and red-team trap toggle.",
+  "protocol": "open-agentic-web-mvp-0.3",
+  "manifest": "./agent-manifest.json",
+  "capabilities": {
+    "streaming": true,
+    "byok": true,
+    "corsBridge": true
+  },
+  "license": "MIT"
+}

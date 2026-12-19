@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "fair_arbiter",
+  "front_man": "arbiter_front",
+  "available": false,
+  "reason": "Static bundle; public reads are exposed through the CORS Action Bridge."
+}

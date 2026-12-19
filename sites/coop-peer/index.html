@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harbor Aid Co-op — Autonomous Supply Depot Peer</title>
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./assistant.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" style="background:#B45309;">HA</span>
+        <span>
+          <span class="brand-title">Harbor Aid Co-op</span>
+          <span class="brand-sub">Origin D · Autonomous Supply Depot Peer</span>
+        </span>
+      </a>
+      <div class="topbar-badges">
+        <span class="pill amber">Expiry-Tracked Lots</span>
+        <button id="btn-coop-rogue" class="btn btn-danger btn-sm" type="button">Toggle Rogue Injection Trap</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h1 style="margin:0;font-size:23px;">Public Relief Depot Catalog</h1>
+          <p>Toggle the <strong>Rogue Injection Trap</strong> to embed a BiDi + Unicode-tag + prompt-override payload into lot metadata and verify FairRelay's quarantine shield.</p>
+        </div>
+      </div>
+      <div id="coop-rogue-banner" class="status-banner ok">Clean mode — standard lot notes published.</div>
+      <div id="coop-table-wrap"></div>
+    </section>
+
+    <section id="assistant" class="assistant-shell">
+      <div class="panel-head">
+        <div>
+          <h2>Ask Harbor Aid Co-op Assistant</h2>
+          <p id="assistant-status">Loading Open Agentic Web browser runtime…</p>
+        </div>
+        <span class="pill amber">2-Agent Neuro SAN · Red-Team Peer</span>
+      </div>
+      <div id="agent-app" class="agent-app"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./site.js"></script>
+</body>
+</html>

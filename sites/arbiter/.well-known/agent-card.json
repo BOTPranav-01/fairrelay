@@ -1,0 +1,12 @@
+{
+  "name": "FairRelay Pareto Arbiter",
+  "description": "Independent public math oracle benchmarking Greedy, Utilitarian, Leximin, and Nash Welfare allocations.",
+  "protocol": "open-agentic-web-mvp-0.3",
+  "manifest": "./agent-manifest.json",
+  "capabilities": {
+    "streaming": true,
+    "byok": true,
+    "corsBridge": true
+  },
+  "license": "MIT"
+}

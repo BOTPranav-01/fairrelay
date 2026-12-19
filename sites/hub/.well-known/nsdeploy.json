@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "fairrelay_hub",
+      "front_man": "fairrelay_coordinator",
+      "aliases": [
+        "fairrelay_hub",
+        "fairrelay_coordinator"
+      ],
+      "url": "fairrelay_hub"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

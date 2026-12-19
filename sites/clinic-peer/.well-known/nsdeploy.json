@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "mercy_clinic",
+      "front_man": "clinic_steward",
+      "aliases": [
+        "mercy_clinic"
+      ],
+      "url": "mercy_clinic"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

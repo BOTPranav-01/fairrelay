@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "mercy_clinic",
+  "front_man": "clinic_steward",
+  "available": false,
+  "reason": "Static bundle; public reads exposed through the CORS Action Bridge."
+}

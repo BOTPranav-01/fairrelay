@@ -1,0 +1,56 @@
+{
+  "brand": "FairRelay Pareto Arbiter",
+  "networks": [
+    {
+      "name": "fair_arbiter",
+      "front_man": "arbiter_front",
+      "hocon": "./fair_arbiter.network.json",
+      "description": "Independent public math oracle verifying Nash Welfare, Leximin, Utilitarian, and Greedy fair-allocation plans deterministically.",
+      "tags": ["fair-allocation", "pareto", "nash-welfare", "oracle"],
+      "sample_queries": [
+        "Run a deterministic Nash Welfare audit and compare it to Greedy.",
+        "Check whether the worst-off site floor improves under Leximin.",
+        "What constraints does the arbiter verify?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Read-only public math oracle; callable by any Open Agentic Website via its action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "fair_arbiter",
+    "front_man": "arbiter_front",
+    "available": false,
+    "reason": "Static bundle; public reads are exposed through the CORS Action Bridge."
+  },
+  "theme": { "primary": "#1D4E89" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "fair_arbiter", "front_man": "arbiter_front", "aliases": ["fair_arbiter"], "url": "fair_arbiter" }],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_arbiter_state", "evaluate_fair_split"]
+  }
+}

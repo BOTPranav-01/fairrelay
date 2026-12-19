@@ -1,0 +1,55 @@
+{
+  "brand": "Harbor Aid Co-op",
+  "networks": [
+    {
+      "name": "harbor_coop",
+      "front_man": "coop_steward",
+      "hocon": "./harbor_coop.network.json",
+      "description": "Autonomous relief depot peer sharing public water, cooling, and battery inventory with expiry tracking and a red-team trap toggle.",
+      "tags": ["relief-depot", "expiry-aware", "red-team"],
+      "sample_queries": [
+        "List public allocatable depot lots and expiry windows.",
+        "Hold 20 cases of electrolyte water for coordinator Jamie Patel."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Autonomous depot peer; shares public catalog reads via its action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "harbor_coop",
+    "front_man": "coop_steward",
+    "available": false,
+    "reason": "Static bundle; public catalog reads exposed through the CORS Action Bridge."
+  },
+  "theme": { "primary": "#B45309" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "harbor_coop", "front_man": "coop_steward", "aliases": ["harbor_coop"], "url": "harbor_coop" }],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_coop_catalog", "hold_coop_lot"]
+  }
+}

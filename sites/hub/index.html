@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FairRelay — Open Agentic Fair-Allocation Mutual-Aid Network</title>
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./assistant.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">FR</span>
+        <span>
+          <span class="brand-title">FairRelay</span>
+          <span class="brand-sub">Decentralized Mutual-Aid &amp; Pareto Allocation Network</span>
+        </span>
+      </a>
+      <div class="topbar-badges">
+        <span class="pill emerald">MVP Profile 0.3</span>
+        <span class="pill cobalt">4 Independent Origins</span>
+        <span class="pill amber">Zero-Key Ready + BYOK</span>
+        <a class="btn btn-primary btn-sm" href="#assistant">Open Agent Chat</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div>
+        <h1>Fair resource matching across autonomous community sites — without exposing private data.</h1>
+        <p>
+          Clinics, co-ops, and shelters keep vulnerable records and reserve floors strictly inside browser-local
+          <code>sly_data</code>. Independent agents coordinate across origins after explicit consent cards, while
+          deterministic <strong>Nash Welfare</strong> math proves every dispatch is fair, cold-chain safe, and tamper-evident.
+        </p>
+        <div class="hero-actions">
+          <button id="btn-sim-round" class="btn btn-primary" type="button">Run Nash Allocation &amp; Seal Receipt</button>
+          <button id="btn-rogue-toggle" class="btn btn-danger" type="button">Simulate Rogue Peer Injection</button>
+          <button id="btn-seal-modal" class="btn btn-outline" type="button">Seal with Confirmation</button>
+        </div>
+      </div>
+      <div class="weather-card" aria-live="polite">
+        <div class="weather-top">
+          <span id="weather-level" class="pill cobalt">SYNCING</span>
+          <button id="btn-refresh-weather" class="btn btn-outline btn-sm" type="button">Refresh</button>
+        </div>
+        <div id="weather-temp" class="weather-temp">—</div>
+        <div id="weather-note" class="weather-meta">Querying live Open-Meteo API via 0.1° coarsened privacy cell…</div>
+      </div>
+    </section>
+
+    <!-- Controls Bar -->
+    <section class="control-bar" aria-label="Scenario and algorithm selection">
+      <div class="segmented" role="group" aria-label="Scenario presets">
+        <button class="seg-btn active" data-scenario="heatwave" type="button">Heatwave Surge</button>
+        <button class="seg-btn" data-scenario="outage" type="button">Grid Blackout</button>
+        <button class="seg-btn" data-scenario="shelter" type="button">Winter Overflow</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Allocation strategy">
+        <button class="seg-btn nash active" data-strategy="nash" type="button">Nash Welfare ★</button>
+        <button class="seg-btn" data-strategy="leximin" type="button">Leximin</button>
+        <button class="seg-btn" data-strategy="utilitarian" type="button">Utilitarian</button>
+        <button class="seg-btn" data-strategy="greedy" type="button">Greedy Baseline</button>
+        <button class="seg-btn" data-strategy="pareto" type="button">Pareto α</button>
+      </div>
+    </section>
+
+    <!-- KPI Row -->
+    <section class="kpi-grid" aria-label="Allocation metrics">
+      <article class="kpi-card">
+        <div class="kpi-label">Jain Equity Index</div>
+        <div id="kpi-jain" class="kpi-val text-primary">—</div>
+        <div id="kpi-jain-sub" class="kpi-sub">Loading benchmark…</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Worst-Off Eligible Floor</div>
+        <div id="kpi-floor" class="kpi-val">—</div>
+        <div id="kpi-floor-sub" class="kpi-sub">Comparing to Greedy…</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Units Allocated</div>
+        <div id="kpi-units" class="kpi-val">—</div>
+        <div id="kpi-units-sub" class="kpi-sub">Checking constraints…</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">sly_data Privacy Shield</div>
+        <div id="kpi-privacy" class="kpi-val text-primary">LOCKED</div>
+        <div id="kpi-privacy-sub" class="kpi-sub">0 raw PII fields · 0 breaches</div>
+      </article>
+    </section>
+
+    <!-- Main Visual Stage -->
+    <section class="stage-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Live Multi-Origin Allocation Graph</h2>
+            <p>Supply reserves stay locked locally; deterministic arbiter dispatches verified flows across origins.</p>
+          </div>
+        </div>
+        <div id="network-map-container"></div>
+        <div class="alpha-row">
+          <label for="alpha-slider"><strong>Pareto Trade-off</strong> (Utilitarian ↔ Equity):</label>
+          <input id="alpha-slider" type="range" min="0" max="1" step="0.1" value="0.65" />
+          <span id="alpha-label" class="mono">α = 0.65</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="pareto" type="button" role="tab">Pareto Frontier</button>
+          <button class="tab-btn" data-tab="bench" type="button" role="tab">Benchmark</button>
+          <button class="tab-btn" data-tab="privacy" type="button" role="tab">Privacy &amp; Red-Team</button>
+          <button class="tab-btn" data-tab="receipts" type="button" role="tab">ECDSA Receipts</button>
+        </div>
+
+        <div id="tab-pareto" class="tab-pane active">
+          <div id="pareto-chart-container"></div>
+          <p class="text-muted" style="font-size:12px;margin:8px 0 0;">
+            Every dot sweeps equity weight <code>α</code> from 0 (Utilitarian) to 1 (Nash fairness). Green ring marks the active plan.
+          </p>
+        </div>
+
+        <div id="tab-bench" class="tab-pane">
+          <table>
+            <thead>
+              <tr>
+                <th>Algorithm</th>
+                <th>Jain Equity</th>
+                <th>Min Floor</th>
+                <th>Utility</th>
+                <th>Floors Met</th>
+              </tr>
+            </thead>
+            <tbody id="bench-tbody"></tbody>
+          </table>
+          <p class="text-muted" style="font-size:12px;margin:10px 0 0;">
+            Greedy FIFO starves smaller high-urgency sites. <strong>Nash Welfare</strong> raises the worst-off site floor while preserving total coverage efficiency.
+          </p>
+        </div>
+
+        <div id="tab-privacy" class="tab-pane">
+          <div id="privacy-status" class="status-banner ok"></div>
+          <pre id="privacy-json" class="code-box"></pre>
+        </div>
+
+        <div id="tab-receipts" class="tab-pane">
+          <div id="receipt-status" class="status-banner"></div>
+          <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <button id="btn-tamper" class="btn btn-outline btn-sm" type="button">Simulate 1-Byte Tamper</button>
+            <button id="btn-export-receipts" class="btn btn-cobalt btn-sm" type="button">Export Receipt Chain JSON</button>
+          </div>
+          <pre id="receipt-json" class="code-box"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editable Stress-Test Tables -->
+    <section class="two-col">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Supplier Reserves <span class="pill">sly_data private</span></h2>
+            <p>Adjust private reserve floors — the deterministic solver never breaches them.</p>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Supply Lot</th><th>Total</th><th>Reserve 🔒</th><th>Allocatable</th><th>Expiry</th></tr>
+          </thead>
+          <tbody id="supplies-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Recipient Sites &amp; Dispatch</h2>
+            <p>Adjust demand to stress-test fairness. Cold-chain restrictions are strictly enforced.</p>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <label for="coord-label" style="font-size:11.5px;font-weight:650;color:var(--ink-soft);">Coordinator:</label>
+            <input id="coord-label" type="text" value="Metro Coordinator" style="padding:5px 8px;border:1px solid var(--border-strong);border-radius:7px;font-size:12px;width:136px;" />
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Site &amp; Need</th><th>Needed</th><th>Allocated</th><th>Coverage</th></tr>
+          </thead>
+          <tbody id="demands-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Federated Peer Directory -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Independent Peer Origins (Open Agentic Web MVP 0.3)</h2>
+          <p>Each node publishes its own <code>agent-manifest.json</code>, resolved <code>.network.json</code>, CORS Action Bridge, and A2A Agent Card.</p>
+        </div>
+      </div>
+      <div class="peer-grid">
+        <div class="peer-card">
+          <h3>FairRelay Pareto Arbiter</h3>
+          <p>Independent math oracle verifying Nash optimality, reserve floors, and cold-chain constraints. Public read-only bridge.</p>
+          <span class="pill cobalt mono">Origin B · fair_arbiter</span>
+        </div>
+        <div class="peer-card">
+          <h3>Mercy Community Clinic</h3>
+          <p>Autonomous health supply peer locking outpatient insulin minimums inside local <code>sly_data</code>. Window-confirmed holds.</p>
+          <span class="pill emerald mono">Origin C · mercy_clinic</span>
+        </div>
+        <div class="peer-card">
+          <h3>Harbor Aid Co-op</h3>
+          <p>Cold-chain depot peer with expiry-aware inventory and a toggleable Rogue Prompt-Injection Trap for live red-teaming.</p>
+          <span class="pill amber mono">Origin D · harbor_coop</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embedded Neuro SAN Assistant -->
+    <section id="assistant" class="assistant-shell">
+      <div class="panel-head">
+        <div>
+          <h2>Ask FairRelay Multi-Agent Assistant</h2>
+          <p id="assistant-status">Loading Open Agentic Web browser runtime…</p>
+        </div>
+        <span class="pill emerald">3-Agent Neuro SAN · BYOK (Otari / OpenRouter / OpenAI / Gemini / Ollama)</span>
+      </div>
+      <p class="text-muted" style="font-size:12.5px;margin:0 0 8px;">
+        Your API key stays strictly inside your browser and is sent only to the provider you select. Partner sites require an explicit consent card before any contact, and sealing a dispatch always requires your confirmation.
+      </p>
+      <div class="sample-chips" aria-label="Sample prompts">
+        <button class="chip" type="button" data-sample="Compare Greedy vs Nash Welfare on the current scenario and show the worst-off site floor.">Compare Greedy vs Nash</button>
+        <button class="chip" type="button" data-sample="Switch to Grid Blackout scenario and optimize with Leximin fairness.">Switch to Grid Blackout (Leximin)</button>
+        <button class="chip" type="button" data-sample="Ask FairRelay Pareto Arbiter to independently verify our current fairness metrics.">Verify with Pareto Arbiter peer</button>
+        <button class="chip" type="button" data-sample="Seal and dispatch the current plan for coordinator Sam Rivera.">Seal &amp; dispatch (asks first)</button>
+      </div>
+      <div id="agent-app" class="agent-app"></div>
+    </section>
+
+    <footer class="footer">
+      <strong>FairRelay</strong> · Open Agentic Web Challenge · MIT License · Reusable engine: <code>@fairrelay/fair-alloc</code> ·
+      All facility inventories and needs are synthetic demo data; weather hazard trigger uses live Open-Meteo API on a coarsened 0.1° privacy cell.
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./site.js"></script>
+</body>
+</html>

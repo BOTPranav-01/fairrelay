@@ -1,0 +1,30 @@
+{
+  "name": "@fairrelay/fair-alloc",
+  "version": "1.0.0",
+  "description": "Zero-dependency deterministic Nash-Welfare / Leximin / Pareto fair-allocation solver, sly_data privacy & prompt-injection firewall, and Web Crypto ECDSA P-256 hash-chained receipt verifier for the Open Agentic Web (MVP Profile 0.3).",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./solver": "./solver.js",
+    "./privacy": "./privacy.js",
+    "./receipt": "./receipt.js"
+  },
+  "scripts": {
+    "test": "node --test test/fair-alloc.test.mjs"
+  },
+  "keywords": [
+    "open-agentic-web",
+    "nash-welfare",
+    "pareto",
+    "fair-allocation",
+    "mutual-aid",
+    "sly-data",
+    "prompt-injection",
+    "web-crypto"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

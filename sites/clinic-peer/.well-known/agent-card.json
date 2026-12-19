@@ -1,0 +1,12 @@
+{
+  "name": "Mercy Community Clinic",
+  "description": "Autonomous health supply peer protecting outpatient reserves in local sly_data.",
+  "protocol": "open-agentic-web-mvp-0.3",
+  "manifest": "./agent-manifest.json",
+  "capabilities": {
+    "streaming": true,
+    "byok": true,
+    "corsBridge": true
+  },
+  "license": "MIT"
+}
